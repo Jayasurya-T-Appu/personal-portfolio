@@ -42,9 +42,10 @@ export function Nav() {
 
   return (
     <div className="fixed top-0 inset-x-0 z-50 bg-white border-b border-neutral-200 animate-fade-up" style={{ animationDelay: '2.4s' }}>
-      <nav className="flex items-center gap-2 py-3 md:py-4 px-6 md:px-12 max-w-6xl mx-auto text-[10px] md:text-xs font-bold uppercase tracking-[0.1em] md:tracking-[0.15em]">
+      <nav className="flex items-center gap-3 py-3 md:py-4 px-5 md:px-12 max-w-6xl mx-auto text-[11px] md:text-xs font-bold uppercase tracking-[0.08em] md:tracking-[0.15em]">
         <div className="hidden md:block w-[5.5rem] shrink-0" aria-hidden />
-        <div className="flex flex-1 flex-wrap items-center justify-center gap-x-2 gap-y-1 sm:gap-x-4 md:gap-x-10 min-w-0">
+        {/* One row on phones: links start at the left, Resume sits on the right */}
+        <div className="flex flex-1 flex-nowrap items-center justify-start md:justify-center gap-x-4 sm:gap-x-6 md:gap-x-10 min-w-0">
           {SECTIONS.map(({ id, label }) => {
             const isActive = active === id;
             return (
@@ -61,9 +62,9 @@ export function Nav() {
               </a>
             );
           })}
-          <a href="mailto:jayasuryawebdev@gmail.com" target="_blank" rel="noopener noreferrer" className="text-black/60 hover:text-black transition-colors shrink-0 py-1">Contact</a>
+          <a href="mailto:jayasuryawebdev@gmail.com" target="_blank" rel="noopener noreferrer" className="hidden sm:inline text-black/60 hover:text-black transition-colors shrink-0 py-1">Contact</a>
         </div>
-        <div className="flex shrink-0 justify-end w-[5.5rem]">
+        <div className="flex shrink-0 justify-end md:w-[5.5rem]">
           <a
             href={RESUME_PATH}
             download={RESUME_DOWNLOAD_NAME}
